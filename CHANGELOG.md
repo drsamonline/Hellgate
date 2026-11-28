@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.86.0 — 2026-11-29
+
+**The pictures on the front page were six days old.** Every screenshot in `assets/` was captured on 23 November — before
+the viewmodel moved back, before the brush hints, before co-op, before any of it.
+
+| Piece | What it does |
+| --- | --- |
+| `tools/shoot.mjs` | re-ran all **11 shots** against the current build in headless Chromium: title, intro, class, map, grove, status, boss, arena, combat, exit, rocket |
+| `tools/optimise_assets.py` | **5,989 KB → 492 KB** of WebP (8%) |
+| the title shot | carries `BUILD 2.85.0` in its own footer, so a stale picture is visible at a glance now |
+| the PNGs | intermediates, deleted: only the WebP files are tracked, as they always were |
+
+**What a stale screenshot costs:** it is the first thing a visitor sees, and it shows a game that no longer exists. Nothing
+in CI could catch it — `check-assets` only asks whether the file resolves.
+
 ## 2.85.0 — 2026-11-28
 
 **`Deploy the demo` was never a build failure.** It has been red on every run for weeks, dying in **two seconds with zero

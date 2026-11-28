@@ -1,6 +1,6 @@
 # HELLGATE — handover
 
-Everything a person or an agent needs to pick this up cold. Written at **v1.90.0**, 2026-11-22. Updated at **v2.85.0**, 2026-11-28.
+Everything a person or an agent needs to pick this up cold. Written at **v1.90.0**, 2026-11-22. Updated at **v2.86.0**, 2026-11-29.
 
 Read this first, then `documentation/architecture.md` for the module map and
 `documentation/audit.md` for what has been checked and what was deliberately left alone.
@@ -24,8 +24,8 @@ grenades, five powers, three classes, a branching story, a codex, achievements a
 
 | Metric | Value |
 | --- | --- |
-| Version | 2.85.0 (`VERSION`, and `BUILD` in `play/src/main.js` — they must match) |
-| Releases | 192, `v1.0.0` → `v2.85.0` |
+| Version | 2.86.0 (`VERSION`, and `BUILD` in `play/src/main.js` — they must match) |
+| Releases | 193, `v1.0.0` → `v2.86.0` |
 | Modules | 48 in `play/src/`, ~17,600 lines with both HTML files |
 | Assertions | 1137 in `test-game` + 1391 playability (all 32 levels) + level and geometry suites |
 | Headless soak | `soak.mjs --check` — a bot plays 20 s; no NaN, no unbounded list (in CI) |
@@ -169,6 +169,11 @@ wiped by the next call.
 ### The peer's shot is visible
 
 - **A muzzle flash on every shot** (`effects.burst` at the eye). Without it a friend's kills arrive from nowhere.
+
+### The screenshots go stale and nothing notices
+
+- **`node tools/shoot.mjs`** re-captures all 11, then `python3 tools/optimise_assets.py` writes the WebP files. Only the
+  WebP files are tracked; the PNGs are intermediates. The title shot carries the build number, so a stale picture shows.
 
 ### There is one deploy, and it is the mirror
 
