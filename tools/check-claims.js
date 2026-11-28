@@ -87,6 +87,23 @@ for (const h of ['github.com/sponsors/drsamonline', 'ko-fi.com/matneo', 'paypal.
 }
 ok('no invented tiers', !/\$\d+ \/ mo/.test(readme), 'README still carries invented sponsor tiers');
 
+// 8. the landing page's counts, against the code that produces them -----------
+//    A visitor-facing page is where a stale number lives longest: nothing imports
+//    it, nothing renders it in a test, and it is the first thing anyone reads.
+const page = read('index.html');
+const types = (read('play/src/enemies.js').match(/^  [a-z]+: \{/gm) || []).length;
+const claim = (page.match(/(\w+) (?:enemy types|bodies) on one FSM/) || [])[1];
+const words = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12 };
+ok('landing enemy-type count', words[String(claim).toLowerCase()] === types,
+  `index.html says "${claim} bodies on one FSM", play/src/enemies.js defines ${types}`);
+
+// the number of acts, which the campaign table is the source of
+const acts = new Set((read('play/src/story-levels.js').match(/act: (\d)/g) || []).map((m) => m.slice(-1))).size;
+const actClaim = (page.match(/(\w+) acts\b/) || [])[1];
+ok('landing act count', words[String(actClaim).toLowerCase()] === acts,
+  `index.html says "${actClaim} acts", the campaign has ${acts}`);
+
 // report ---------------------------------------------------------------------
 for (const p of pass) console.log('  ok   ' + p);
 for (const f of fails) console.log('  FAIL ' + f);

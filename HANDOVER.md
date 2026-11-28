@@ -1,6 +1,6 @@
 # HELLGATE — handover
 
-Everything a person or an agent needs to pick this up cold. Written at **v1.90.0**, 2026-11-22. Updated at **v2.86.0**, 2026-11-29.
+Everything a person or an agent needs to pick this up cold. Written at **v1.90.0**, 2026-11-22. Updated at **v2.87.0**, 2026-11-29.
 
 Read this first, then `documentation/architecture.md` for the module map and
 `documentation/audit.md` for what has been checked and what was deliberately left alone.
@@ -24,8 +24,8 @@ grenades, five powers, three classes, a branching story, a codex, achievements a
 
 | Metric | Value |
 | --- | --- |
-| Version | 2.86.0 (`VERSION`, and `BUILD` in `play/src/main.js` — they must match) |
-| Releases | 193, `v1.0.0` → `v2.86.0` |
+| Version | 2.87.0 (`VERSION`, and `BUILD` in `play/src/main.js` — they must match) |
+| Releases | 194, `v1.0.0` → `v2.87.0` |
 | Modules | 48 in `play/src/`, ~17,600 lines with both HTML files |
 | Assertions | 1137 in `test-game` + 1391 playability (all 32 levels) + level and geometry suites |
 | Headless soak | `soak.mjs --check` — a bot plays 20 s; no NaN, no unbounded list (in CI) |
@@ -169,6 +169,11 @@ wiped by the next call.
 ### The peer's shot is visible
 
 - **A muzzle flash on every shot** (`effects.burst` at the eye). Without it a friend's kills arrive from nowhere.
+
+### The landing page is code-adjacent and unguarded
+
+- **`check-claims.js` reads `index.html` now**: the enemy-type word against `TYPES` in `enemies.js`, the act count against
+  the campaign table. It maps words to numbers (`Eleven` → 11), because the page says words.
 
 ### The screenshots go stale and nothing notices
 

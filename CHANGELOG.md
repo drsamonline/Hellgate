@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.87.0 — 2026-11-29
+
+**The landing page said "two enemy types". There are eleven.** Nothing imports the page, nothing renders it in a test, and
+it is the first thing anyone reads — so a number there lives longer than anywhere else in the repo.
+
+| Claim | Was | Is |
+| --- | --- | --- |
+| enemy types | *"Two enemy types on one FSM"* | **"Eleven bodies on one FSM"** — imp, hound, grunt, brute, wisp, spitter, stalker, warden, cinder, spine, gate |
+| merged geometry | *"five merged BufferGeometries"* | *"merged BufferGeometries — one draw call per texture, not per wall"*. The count varies by level; the number was a guess that had drifted |
+| the gate | checked the README's numbers | **checks the landing page too**: the enemy-type word against `TYPES` in `enemies.js`, and the act count against the campaign table |
+| a test | — | the geometry suite now asserts the merging is real: **7 merged meshes, 17 meshes for 1,229 rock cells** |
+
+**A word, not a digit, in the gate:** the page says "Eleven", so the check maps words to numbers — a copy edit that says
+`11` will fail it, which is the point: the gate has to be able to read what a writer would write.
+
 ## 2.86.0 — 2026-11-29
 
 **The pictures on the front page were six days old.** Every screenshot in `assets/` was captured on 23 November — before

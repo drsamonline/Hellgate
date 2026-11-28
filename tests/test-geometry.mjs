@@ -132,6 +132,22 @@ for (const seed of ['geom1', 'geom2', 'geom3', 'hellgate', 'doom']) {
 }
 
 ok(totalTris > 5000, 'level produces a merged mesh (' + totalTris + ' triangles over 5 seeds)');
+
+// the landing page says the grid becomes "merged BufferGeometries — one draw call
+// per texture, not per wall": that is only true if the merging actually collapses
+// the walls into a handful of meshes
+{
+  const { generateLevel } = await import('../play/src/level.js');
+  const L = generateLevel('geometry-merged', { rooms: [8, 11], size: [4, 7] });
+  const built = buildLevelMeshes(L, mats);
+  const meshes = [];
+  built.group.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  const merged = meshes.filter((m) => m.userData && m.userData.merged);
+  const walls = L.cells.filter((c) => c.solid).length;
+  ok(merged.length >= 3, 'the walls merge into at least three meshes (' + merged.length + ')');
+  ok(meshes.length < walls / 10,
+    'and far fewer meshes than walls: ' + meshes.length + ' meshes for ' + walls + ' rock cells');
+}
 ok(shadeRange[1] - shadeRange[0] > 0.25,
   `baked shade varies across the level (${shadeRange[0].toFixed(2)}..${shadeRange[1].toFixed(2)})`);
 console.log('\n' + (fails.length ? fails.length + ' FAILURES' : 'ALL GEOMETRY TESTS PASSED'));

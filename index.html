@@ -370,8 +370,8 @@
     </p>
     <div class="cards">
       <div class="card"><div class="n">play/src/level.js</div><h3>Generator + collision</h3><p>Sector grid, rooms, corridors, doors, circle-vs-wall sliding, wall raycasts. Pure math, no Three.js.</p></div>
-      <div class="card"><div class="n">play/src/levelmesh.js</div><h3>Geometry</h3><p>Turns the grid into five merged BufferGeometries with hand-built UVs and normals.</p></div>
-      <div class="card"><div class="n">play/src/enemies.js</div><h3>AI</h3><p>Two enemy types on one FSM: idle, chase, attack, pain, death. Grid line-of-sight, shared geometry.</p></div>
+      <div class="card"><div class="n">play/src/levelmesh.js</div><h3>Geometry</h3><p>Turns the grid into merged BufferGeometries with hand-built UVs and normals — one draw call per texture, not per wall.</p></div>
+      <div class="card"><div class="n">play/src/enemies.js</div><h3>AI</h3><p>Eleven bodies on one FSM: idle, chase, attack, pain, death. Grid line-of-sight, shared geometry.</p></div>
       <div class="card"><div class="n">play/src/effects.js</div><h3>Feel</h3><p>Pooled particles, tracers, decals and lights. Nothing allocates per shot.</p></div>
     </div>
     <div class="cta" style="justify-content:flex-start;margin-top:34px">
