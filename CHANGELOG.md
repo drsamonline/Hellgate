@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.85.0 — 2026-11-28
+
+**`Deploy the demo` was never a build failure.** It has been red on every run for weeks, dying in **two seconds with zero
+steps**, and it read as the pipeline being broken. It was two deploy paths that cannot both be live.
+
+| Fact | Evidence |
+| --- | --- |
+| the site is served from `gh-pages` | `pages`: `build_type: legacy`, `source.branch: gh-pages`, `status: built` |
+| `.github/workflows/pages.yml` publishes it | green on every run, and it is what stamps `?v=<version>` into module URLs |
+| the app-builder `pages` job needs Actions | it uses `actions/deploy-pages`, which requires `Source: GitHub Actions` |
+| so it died at startup | job started 15:55:16, completed 15:55:18, **0 steps** — not a failing step, a job that could not begin |
+
+**The fix, chosen by the owner:** `deploy_path: ''` in `build-apps.yml`, so the shared pipeline stops trying to deploy and
+the mirror keeps publishing. The comment above it says how to go the other way — switch Pages to GitHub Actions, retire
+the mirror, set it back to `docs`.
+
+**What this cost:** every release for weeks reported a red pipeline, and the honest reading was "the deploy is broken"
+when the truth was "there are two deploys and only one of them can exist".
+
 ## 2.84.0 — 2026-11-28
 
 **The soak tool claimed to check for NaNs and runaway state, and checked neither.** `soak.mjs` printed a table and exited

@@ -40,7 +40,16 @@ jobs:
     with:
       app_name: Hellgate
       app_src: docs/play
-      deploy_path: docs
+      # EMPTY ON PURPOSE. The site is served from `gh-pages`, published by
+      # `.github/workflows/pages.yml` (which also stamps ?v=<version> into every
+      # module URL). The shared pipeline's deploy job uses actions/deploy-pages,
+      # which only works when Pages is set to Source: GitHub Actions — this repo is
+      # `build_type: legacy`, so that job died in two seconds with zero steps on
+      # every run, for weeks, and read as a build failure.
+      # Two deploy paths cannot both be live. This one is off; the mirror is the
+      # one that actually publishes. Set it back to `docs` only after switching
+      # Settings > Pages > Source to GitHub Actions and retiring the mirror.
+      deploy_path: ''
     permissions:
       contents: write
       pages: write

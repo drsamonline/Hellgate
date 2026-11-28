@@ -1,6 +1,6 @@
 # HELLGATE — handover
 
-Everything a person or an agent needs to pick this up cold. Written at **v1.90.0**, 2026-11-22. Updated at **v2.84.0**, 2026-11-28.
+Everything a person or an agent needs to pick this up cold. Written at **v1.90.0**, 2026-11-22. Updated at **v2.85.0**, 2026-11-28.
 
 Read this first, then `documentation/architecture.md` for the module map and
 `documentation/audit.md` for what has been checked and what was deliberately left alone.
@@ -24,8 +24,8 @@ grenades, five powers, three classes, a branching story, a codex, achievements a
 
 | Metric | Value |
 | --- | --- |
-| Version | 2.84.0 (`VERSION`, and `BUILD` in `play/src/main.js` — they must match) |
-| Releases | 191, `v1.0.0` → `v2.84.0` |
+| Version | 2.85.0 (`VERSION`, and `BUILD` in `play/src/main.js` — they must match) |
+| Releases | 192, `v1.0.0` → `v2.85.0` |
 | Modules | 48 in `play/src/`, ~17,600 lines with both HTML files |
 | Assertions | 1137 in `test-game` + 1391 playability (all 32 levels) + level and geometry suites |
 | Headless soak | `soak.mjs --check` — a bot plays 20 s; no NaN, no unbounded list (in CI) |
@@ -169,6 +169,13 @@ wiped by the next call.
 ### The peer's shot is visible
 
 - **A muzzle flash on every shot** (`effects.burst` at the eye). Without it a friend's kills arrive from nowhere.
+
+### There is one deploy, and it is the mirror
+
+- **`pages.yml` publishes `main` → `gh-pages`**, and that is what serves the site (`build_type: legacy`). The shared
+  pipeline's `Deploy the demo` uses `actions/deploy-pages`, which needs `Source: GitHub Actions`, so it died in 2 s with
+  **zero steps** on every run for weeks. `deploy_path: ''` turns it off; the comment in `build-apps.yml` says how to swap
+  the two over.
 
 ### If it cannot go red, it is not a check
 
