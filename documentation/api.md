@@ -111,7 +111,7 @@ Every module-level export, one line each. Generated from the doc blocks by the s
 
 ## `play/src/weapons.js`
 
-- **`WEAPONS`** (const) — The three weapons: ammo, damage, cooldown, spread, range.
+- **`WEAPONS`** (const) — The four weapons: ammo, damage, cooldown, spread, range.
 - **`Weapons`** (class) — View models, firing, recoil and weapon switching.
 
 ## `play/src/world.js`

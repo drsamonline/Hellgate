@@ -104,6 +104,36 @@ const actClaim = (page.match(/(\w+) acts\b/) || [])[1];
 ok('landing act count', words[String(actClaim).toLowerCase()] === acts,
   `index.html says "${actClaim} acts", the campaign has ${acts}`);
 
+// 9. the README tagline: the same words, the same sources ----------------------
+//    The tagline said "three weapons · two enemy types" for months after both had
+//    grown. It is the first sentence anybody reads.
+const tag = readme.match(/Sector maps generated from a seed string · (\w+) weapons · (\w+) enemy types/);
+const weapons = (read('play/src/weapons.js').match(/^    key: '[a-z]+', name:/gm) || []).length;
+ok('tagline weapon count', tag && words[tag[1].toLowerCase()] === weapons,
+  `README says "${tag ? tag[1] : '?'} weapons", weapons.js defines ${weapons}`);
+ok('tagline enemy-type count', tag && words[tag[2].toLowerCase()] === types,
+  `README says "${tag ? tag[2] : '?'} enemy types", enemies.js defines ${types}`);
+
+// 10. no stale small numbers anywhere a person reads --------------------------
+//     "three weapons" and "two enemy types" survived in five files at once. One
+//     check over every reader-facing file catches the whole family.
+const readers = ['README.md', 'index.html', 'START-HERE.md', 'HANDOVER.md',
+  'documentation/api.md', 'documentation/rpg-systems.md', 'documentation/architecture.md'];
+const stale = [];
+for (const f of readers) {
+  let text = '';
+  try { text = read(f); } catch { continue; }
+  // a changelog row QUOTES the old wrong claim on purpose; history is not a claim
+  text = text.replace(/^\| \*\*\d+\.\d+\.\d+\*\*.*$/gm, '');
+  for (const m of text.matchAll(/(\w+) (?:weapons|enemy types)/gi)) {
+    const n = words[m[1].toLowerCase()];
+    if (n === undefined) continue;
+    const want = /weapon/i.test(m[0]) ? weapons : types;
+    if (n !== want) stale.push(`${f}: "${m[0]}" (really ${want})`);
+  }
+}
+ok('no stale weapon or enemy-type counts', stale.length === 0, stale.slice(0, 3).join(' · '));
+
 // report ---------------------------------------------------------------------
 for (const p of pass) console.log('  ok   ' + p);
 for (const f of fails) console.log('  FAIL ' + f);

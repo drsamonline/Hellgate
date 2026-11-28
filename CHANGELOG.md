@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.88.0 — 2026-11-29
+
+**"Three weapons · two enemy types" was in six files.** The README tagline, the page title, the page description, the API
+doc, the RPG doc and `HANDOVER.md` all still said it — with **four** weapons and **eleven** enemy types in the code.
+
+| File | Was | Is |
+| --- | --- | --- |
+| `README.md` tagline | three weapons · two enemy types | **four weapons · eleven enemy types** |
+| `index.html` title and description | three weapons, two enemy types | four, eleven |
+| `documentation/api.md` | "The three weapons" | "The four weapons" |
+| `documentation/rpg-systems.md` | "the three weapons" | "the four weapons" |
+| `HANDOVER.md` | "eight enemy types" | eleven |
+| the gate | checked the README's roadmap, suites, modules, lines | **every reader-facing file**: any `<word> weapons` or `<word> enemy types` must match the code |
+
+**The gate reads words, and skips history:** a changelog row quotes the old wrong claim on purpose, so rows starting
+`| **2.x.y**` are stripped before the scan. Nineteen checks now, and the family of bug that produced this release cannot
+come back in a file a person reads.
+
 ## 2.87.0 — 2026-11-29
 
 **The landing page said "two enemy types". There are eleven.** Nothing imports the page, nothing renders it in a test, and

@@ -170,7 +170,7 @@ the run save.
 
 ## Status panel
 
-`Tab` freezes the game and shows what you have: class, health, armour, energy, the three weapons with
+`Tab` freezes the game and shows what you have: class, health, armour, energy, the four weapons with
 their ammo and which is equipped, the three powers with cost and cooldown, live buff timers, and the
 zone's wave, score, kills and relics. `Tab` or `Esc` closes it. It reads from the same objects the HUD
 does, so it cannot go stale.
