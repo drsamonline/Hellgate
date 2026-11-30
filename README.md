@@ -263,3 +263,11 @@ and audio that is heard from where it stands. Credit to [@remorses](https://gith
 ## License
 
 [PolyForm Noncommercial 1.0.0](LICENSE) © Dr Sohil Momin
+
+---
+
+## Support
+
+**Sponsor:** [GitHub Sponsors](https://github.com/sponsors/drsamonline) · UPI `drsohilboi@ybl`
+
+Nothing is gated behind it: no accounts, no tracking.
