@@ -35,6 +35,12 @@ git clone https://github.com/drsamonline/Hellgate.git
 cd hellgate
 python3 -m http.server 8000   # any static server
 # → http://localhost:8000        landing page
+
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="Hellgate — A Doom-style 2.5D arena shooter in a browser tab — procedural sector maps, three weapons, zero external assets." width="100%">
+</p>
+<!-- visual:end -->
 # → http://localhost:8000/play/  the game
 ```
 
