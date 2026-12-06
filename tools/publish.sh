@@ -12,7 +12,7 @@ PAGES_URL="https://${OWNER}.github.io/${NAME}/"
 
 echo "→ description, homepage, topics"
 gh repo edit "$REPO" \
-  --description "A Doom-style 2.5D arena FPS in the browser — procedural sector maps, three weapons, zero external assets. Built with Three.js." \
+  --description "A Doom-style 2.5D arena FPS in the browser — procedural sector maps, four weapons, zero external assets. Built with Three.js." \
   --homepage "$PAGES_URL" \
   --add-topic threejs --add-topic webgl --add-topic fps --add-topic doom \
   --add-topic javascript --add-topic browser-game --add-topic procedural-generation \
